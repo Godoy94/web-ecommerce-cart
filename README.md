@@ -1,5 +1,7 @@
 # Norte
 
+[![CI](https://github.com/Godoy94/web-ecommerce-cart/actions/workflows/ci.yml/badge.svg)](https://github.com/Godoy94/web-ecommerce-cart/actions/workflows/ci.yml)
+
 Mercado de demonstração feito três vezes, com o mesmo visual e as mesmas funções: uma vitrine em Angular, outra em React e outra em Vue.
 
 Dá para buscar produtos, filtrar por categoria e faixa de preço, ordenar, abrir a página do item, montar um carrinho que fica salvo no navegador e simular um checkout. O pagamento não cobra nada. Os textos da interface estão em português do Brasil e os preços em reais.
@@ -7,6 +9,8 @@ Dá para buscar produtos, filtrar por categoria e faixa de preço, ordenar, abri
 O catálogo vem da [DummyJSON](https://dummyjson.com/products). Se a API não responder, cada app usa uma cópia local dos mesmos produtos. O CEP é preenchido pela [ViaCEP](https://viacep.com.br/). Os nomes e as descrições dos produtos permanecem como a API os entrega, em inglês. A interface em volta deles é que está em português.
 
 Projeto de [Gustavo Godoy](https://www.linkedin.com/in/gustavogodoy1994/), desenvolvedor front-end.
+
+![Vitrine da Norte, versão React, com busca, filtros por categoria e faixa de preço e os produtos do catálogo](docs/screenshot.png)
 
 ## Telas
 
@@ -50,6 +54,7 @@ Os preços em dólar da API são convertidos para reais com o fator fixo de 5,40
 ```bash
 cd react
 npm install
+npm run lint
 npm test
 npm run dev
 ```
@@ -61,6 +66,7 @@ Sobe em http://localhost:5173.
 ```bash
 cd vue
 npm install
+npm run lint
 npm test
 npm run dev
 ```
@@ -72,6 +78,7 @@ Sobe em http://localhost:5174.
 ```bash
 cd angular
 npm install
+npm run lint
 npm test
 npm start
 ```
@@ -90,7 +97,7 @@ Para repetir só um arquivo:
 (cd angular && npx ng test --watch=false --filter "fluxo da loja")
 ```
 
-`npm run build` gera o pacote de produção. No GitHub Actions, o workflow `testes` faz `npm ci`, o build e `npm test` nas três pastas.
+`npm run build` gera o pacote de produção. No GitHub Actions, o workflow `CI` faz `npm ci`, o lint (oxlint), o build e `npm test` nas três pastas, no Node 22.
 
 ## Publicar na Vercel
 

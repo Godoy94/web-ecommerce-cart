@@ -1,4 +1,4 @@
-name: Testes
+name: CI
 
 on:
   push:
@@ -29,6 +29,9 @@ jobs:
 
       - name: Instalar
         run: npm ci
+
+      - name: Lint
+        run: npm run lint
 
       - name: Build
         run: npm run build
